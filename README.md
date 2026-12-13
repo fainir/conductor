@@ -24,6 +24,32 @@ cannot be skipped; the model is quarantined to the judgment-shaped holes.
 
 ## Quick start
 
+### Use the published MCP server
+
+Use Node.js 20.11 or newer. From an empty project folder, configure a client that accepts
+`mcpServers` to start the npm package over standard input and output. Add the `conductor` entry
+to your existing settings. The package is `@fainir/conductor`.
+
+```json
+{
+  "mcpServers": {
+    "conductor": {
+      "command": "npx",
+      "args": ["-y", "@fainir/conductor"]
+    }
+  }
+}
+```
+
+Once connected, call `slugify` with `{"text":"Hello, World!"}`. Look for `output.slug` equal
+to `hello-world` and `verdict.ok` equal to `true`. This tool runs locally without a model call.
+
+On another day, try `{"text":"Release / Notes: v2!"}` and check for `release-notes-v2` with a
+passing verdict. If you [share a result](https://github.com/fainir/conductor/issues/new), include
+only the sample slug and verdict. Add your second result to the same issue.
+
+### Install the Claude Code plugin
+
 You need [Claude Code](https://code.claude.com/docs/en/setup) installed and logged in, and Node.js
 20.11 or newer on your `PATH` (the plugin starts the server with `node`).
 
@@ -57,23 +83,6 @@ a clone needs no install or build step:
 ```bash
 git clone https://github.com/fainir/conductor
 claude mcp add conductor -s user -- node "$PWD/conductor/dist/conductor-mcp.cjs"
-```
-
-Other MCP clients can run `npx -y @fainir/conductor`, which serves MCP over stdio. The unrelated
-`conductor-mcp` package on npm belongs to someone else.
-
-For clients that use a `mcpServers` JSON configuration, add the `conductor`
-entry below to your existing settings.
-
-```json
-{
-  "mcpServers": {
-    "conductor": {
-      "command": "npx",
-      "args": ["-y", "@fainir/conductor"]
-    }
-  }
-}
 ```
 
 ## Usage
