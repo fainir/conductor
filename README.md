@@ -153,7 +153,7 @@ The CLI exits 1 when the result fails verification. Model-backed tools work the 
 | `truncate` | `text, max` | Truncate text to at most `max` characters, appending a single-character ellipsis when it must be cut. | length never exceeds `max`; recomputes |
 | `dedupe_lines` | `text` | Split text on newlines and keep the first occurrence of each line, preserving order. | no duplicates; every line comes from the input; recomputes |
 | `extract_urls` | `text` | Extract all http(s) URLs from a text, deduped while preserving first-seen order. | http(s) shape; each URL appears in the input |
-| `template_fill` | `template, data` | Replace keys marked with double braces using `String(data[key])`. Reports keys missing from `data`. | recomputes the output and checks that all keys were filled |
+| `template_fill` | `template, data` | Fill a template by replacing every {{key}} token with String(data[key]); fails, naming the keys, if any {{key}} has no value in data. | recomputes; no `{{placeholder}}` left |
 | `base64_encode` | `text` | Encode a UTF-8 string to base64. | decodes back to the input |
 | `base64_decode` | `encoded` | Decode a base64 string to UTF-8 text. | re-encodes to the input (padding and line breaks ignored) |
 | `extract_emails` | `text` | Extract all email addresses from text. | email shape; each address appears in the input |
