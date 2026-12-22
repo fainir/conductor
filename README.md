@@ -24,18 +24,33 @@ cannot be skipped; the model is quarantined to the judgment-shaped holes.
 
 ## Quick start
 
-### Use the published MCP server
+### Verify a slug from your terminal
 
-Use Node.js 20.11 or newer. From an empty project folder, configure a client that accepts
-`mcpServers` to start the npm package over standard input and output. Add the `conductor` entry
-to your existing settings. The package is `@fainir/conductor`.
+Use a macOS or Linux terminal with Git and Node.js 20.11 or newer. Run these commands from a fresh directory to check one slug with the current GitHub bundle.
+
+```bash
+git clone https://github.com/fainir/conductor.git
+cd conductor
+
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"slug-check","version":"1"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"slugify","arguments":{"text":"Hello, World!"}}}' \
+  | node dist/conductor-mcp.cjs
+```
+
+The response with `id` 2 contains `hello-world` and `verdict.ok` set to `true`. Try the last command again with `Release / Notes: v2!` in the tool call. The result should be `release-notes-v2`.
+
+### Add the GitHub bundle to your MCP client
+
+Add the `conductor` entry to your client’s `mcpServers` settings. Replace the example path with the absolute path to your copy of the bundle.
 
 ```json
 {
   "mcpServers": {
     "conductor": {
-      "command": "npx",
-      "args": ["-y", "@fainir/conductor"]
+      "command": "node",
+      "args": ["/absolute/path/to/conductor/dist/conductor-mcp.cjs"]
     }
   }
 }
@@ -43,6 +58,8 @@ to your existing settings. The package is `@fainir/conductor`.
 
 Once connected, call `slugify` with `{"text":"Hello, World!"}`. Look for `output.slug` equal
 to `hello-world` and `verdict.ok` equal to `true`. This tool runs locally without a model call.
+
+The GitHub bundle uses updated dependencies. The npm release 0.4.1 still has the older [Zod dependency](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5).
 
 On another day, try `{"text":"Release / Notes: v2!"}` and check for `release-notes-v2` with a
 passing verdict. If you [share a result](https://github.com/fainir/conductor/issues/new), include
@@ -64,7 +81,7 @@ Check that the server is up:
 
 ```console
 $ claude mcp list
-plugin:conductor:conductor: node /Users/you/.claude/plugins/cache/conductor/conductor/0.4.1/dist/conductor-mcp.cjs - ✓ Connected
+plugin:conductor:conductor: node /Users/you/.claude/plugins/cache/conductor/conductor/0.4.2/dist/conductor-mcp.cjs - ✓ Connected
 ```
 
 Try this first in Claude Code:

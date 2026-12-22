@@ -31920,7 +31920,7 @@ async function solve(opts, input2) {
 var package_default = {
   name: "@fainir/conductor",
   mcpName: "io.github.fainir/conductor",
-  version: "0.4.1",
+  version: "0.4.2",
   description: "Verified, deterministic tool calls for Claude Code: an MCP server (and Claude Code plugin) whose tools run through verify + retry + fallback over hermetic claude calls.",
   keywords: [
     "claude-code",
